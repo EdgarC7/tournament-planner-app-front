@@ -7,7 +7,6 @@
 /* Add your custom styles here
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
-@import "tailwindcss";
 
 :root {
   color: #17221c;
@@ -1145,15 +1144,6 @@ Calendar -- calendar
 
 
 
-/*
-------------------------------------------- 
-*/
-/* @import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/preflight.css" layer(base);
-@import "tailwindcss/utilities.css";
-
-@import "nativewind/theme"; */
-
 @theme {
     --color-background: #fff9e3;
     --color-foreground: #081126;
@@ -1188,6 +1178,7 @@ Calendar -- calendar
     --spacing-30: 120px;
 
     --font-sans: sans-regular;
+    --font-sants-extralight: sans-extralight;
     --font-sans-light: sans-light;
     --font-sans-medium: sans-medium;
     --font-sans-semibold: sans-semibold;
