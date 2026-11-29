@@ -1145,45 +1145,45 @@ Calendar -- calendar
 
 
 @theme {
-    --color-background: #fff9e3;
-    --color-foreground: #081126;
-    --color-card: #fff8e7;
-    --color-muted: #f6eecf;
-    --color-muted-foreground: rgba(0, 0, 0, 0.6);
-    --color-primary: #081126;
-    --color-accent: #72f059;
-    --color-border: rgba(0, 0, 0, 0.1);
-    --color-success: #16a34a;
-    --color-destructive: #dc2626;
-    --color-subscription: #8fd1bd;
+  --color-background: #ffffff;
+  --color-foreground: #081126;
+  --color-card: #fff8e7;
+  --color-muted: #f6eecf;
+  --color-muted-foreground: rgba(0, 0, 0, 0.6);
+  --color-primary: #081126;
+  --color-accent: #72f059;
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-success: #16a34a;
+  --color-destructive: #dc2626;
+  --color-subscription: #8fd1bd;
 
-    --spacing-0: 0px;
-    --spacing-1: 4px;
-    --spacing-2: 8px;
-    --spacing-3: 12px;
-    --spacing-4: 16px;
-    --spacing-5: 20px;
-    --spacing-6: 24px;
-    --spacing-7: 28px;
-    --spacing-8: 32px;
-    --spacing-9: 36px;
-    --spacing-10: 40px;
-    --spacing-11: 44px;
-    --spacing-12: 48px;
-    --spacing-14: 56px;
-    --spacing-16: 64px;
-    --spacing-18: 72px;
-    --spacing-20: 80px;
-    --spacing-24: 96px;
-    --spacing-30: 120px;
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-10: 40px;
+  --spacing-11: 44px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-18: 72px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-30: 120px;
 
-    --font-sans: sans-regular;
-    --font-sants-extralight: sans-extralight;
-    --font-sans-light: sans-light;
-    --font-sans-medium: sans-medium;
-    --font-sans-semibold: sans-semibold;
-    --font-sans-bold: sans-bold;
-    --font-sans-extrabold: sans-extrabold;
+  --font-sans: sans-regular;
+  --font-sants-extralight: sans-extralight;
+  --font-sans-light: sans-light;
+  --font-sans-medium: sans-medium;
+  --font-sans-semibold: sans-semibold;
+  --font-sans-bold: sans-bold;
+  --font-sans-extrabold: sans-extrabold;
 }
 
 @layer components {
@@ -1251,24 +1251,52 @@ Calendar -- calendar
         @apply text-2xl font-sans-bold text-primary;
     }
 
+    .list-text {
+      @apply gap-1;
+    }
+
+    .list-eyebrow {
+      @apply text-xs uppercase tracking-wide text-gray-500;
+    }
+
     .list-action {
         @apply rounded-full border border-black/20 px-4 py-1;
     }
 
     .list-action-text {
-        @apply text-lg font-sans-semibold text-primary;
+        @apply text-[11px] font-sans-extrabold text-[#496553];
     }
 
-    .upcoming-card {
-        @apply mr-4 w-44 rounded-2xl border border-black/10 bg-background p-4;
-    }
+ .upcoming-card {
+  @apply flex-1 items-start gap-1 rounded-2xl border border-[#e2e6e1] shadow-sm bg-background p-3;
+}
+    
+    /* .upcoming-card {
+      @apply mr-4 w-44 rounded-2xl border border-gray-400 bg-background p-6;
+    } */
 
     .upcoming-row {
-        @apply flex-row items-center gap-3;
+      @apply gap-2;
     }
 
+    /* .upcoming-row {
+      @apply flex-row items-center gap-3;
+    } */
+
     .upcoming-icon {
-        @apply size-14;
+      @apply size-8 items-center justify-center rounded-[10px];
+    }
+
+    /* .upcoming-icon {
+      @apply size-14;
+    } */
+
+    .sub-icon {
+  @apply size-5;
+}
+
+    .upcoming-value {
+      @apply text-lg font-bold text-black;
     }
 
     .upcoming-price {
@@ -1276,8 +1304,12 @@ Calendar -- calendar
     }
 
     .upcoming-meta {
-        @apply text-sm font-sans-semibold text-muted-foreground;
+      @apply min-h-7 text-left text-xs text-gray-500;
     }
+
+    /* .upcoming-meta {
+        @apply text-sm font-sans-semibold text-muted-foreground;
+    } */
 
     .upcoming-name {
         @apply mt-2 text-lg font-sans-bold text-primary;
@@ -1557,5 +1589,66 @@ Calendar -- calendar
 
     .category-chip-text-active {
         @apply text-accent;
+    }
+
+        /* ===== Schedule / Next event card ===== */
+    .next-event-card {
+        @apply overflow-hidden rounded-2xl border border-[#e2e6e1] bg-background shadow-sm;
+    }
+
+    .next-event-main {
+        @apply flex-row items-center gap-3 p-[13px];
+    }
+
+       .next-event-date {
+        @apply h-[59px] w-[52px] shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl bg-[#f3d1bd];
+    }
+
+    .next-event-date-label {
+        @apply text-[8px] leading-[10px] font-sans-extrabold text-[#673a27];
+    }
+
+    .next-event-date-day {
+        @apply text-[20px] leading-[24px] font-sans-extrabold text-[#673a27];
+    }
+
+    .next-event-info {
+        @apply flex-1;
+    }
+
+    .event-tag {
+        @apply self-start rounded-[5px] bg-white/50 px-[6px] py-[4px];
+    }
+
+    .event-tag-text {
+        @apply text-[9px] font-sans-extrabold tracking-wide text-[#8c5038];
+    }
+
+    .next-event-title {
+        @apply mt-[5px] text-[15px] font-sans-extrabold text-[#26352c];
+    }
+
+    .next-event-subtitle {
+        @apply mt-[1px] text-[11px] font-sans-medium text-[#838b84];
+    }
+
+    .next-event-footer {
+        @apply flex-row gap-5 border-t border-[#edf0ec] bg-[#fbfcfa] px-[13px] py-[9px];
+    }
+
+    .next-event-footer-item {
+        @apply flex-row items-center gap-[5px];
+    }
+
+    .next-event-footer-text {
+        @apply text-[10px] font-sans-bold text-[#68736b];
+    }
+
+        .next-event-chevron {
+        @apply size-[18px];
+    }
+
+    .next-event-footer-icon {
+        @apply size-3.5;
     }
 }
