@@ -10,7 +10,13 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Configure Clerk
+
+   Set `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` in `.env` to your Clerk application's publishable key. Use your production instance's key in release builds.
+
+   In the Clerk Dashboard, enable Native API, email and password sign-up and sign-in, email verification codes, and name collection. Keep last name optional to support players with a single name. Set Device Trust to use email or SMS codes. This flow uses personal accounts and supports email, SMS, authenticator, and backup codes when Clerk requests a second factor.
+
+3. Start the app
 
    ```bash
    npx expo start
