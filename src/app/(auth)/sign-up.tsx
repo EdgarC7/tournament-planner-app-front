@@ -2,12 +2,26 @@ import { useSignUp } from '@clerk/expo';
 import { useRef, useState } from 'react';
 import { Platform, Text, View } from 'react-native';
 import {
-  AuthAction, AuthButton, AuthCard, AuthError, AuthField, AuthScreen, AuthTabs,
-  CodeField, EmailField, ResendCode, type AuthInput,
+  AuthAction,
+  AuthButton,
+  AuthCard,
+  AuthError,
+  AuthField,
+  AuthScreen,
+  AuthTabs,
+  CodeField,
+  EmailField,
+  ResendCode,
+  type AuthInput,
 } from '../../../components/AuthForm';
 import {
-  isEmail, isEmailCode, MIN_PASSWORD_LENGTH, PASSWORD_LENGTH_MESSAGE,
-  requireClerkSuccess, useAuthForm, useResendCooldown,
+  isEmail,
+  isEmailCode,
+  MIN_PASSWORD_LENGTH,
+  PASSWORD_LENGTH_MESSAGE,
+  requireClerkSuccess,
+  useAuthForm,
+  useResendCooldown,
 } from '../../../lib/auth';
 
 export default function SignUp() {
@@ -52,9 +66,14 @@ export default function SignUp() {
 
     void form.run(async () => {
       const [firstName, ...surname] = fullName.split(/\s+/);
-      requireClerkSuccess(await signUp.password({
-        emailAddress, password, firstName, lastName: surname.join(' ') || undefined,
-      }));
+      requireClerkSuccess(
+        await signUp.password({
+          emailAddress,
+          password,
+          firstName,
+          lastName: surname.join(' ') || undefined,
+        }),
+      );
       setPassword('');
       setEmail(emailAddress);
 
@@ -73,7 +92,9 @@ export default function SignUp() {
         return;
       }
 
-      form.setErrors({ form: 'This account requires additional information before it can be created.' });
+      form.setErrors({
+        form: 'This account requires additional information before it can be created.',
+      });
     }, 'We couldn’t finish signing you up. Try again.');
   }
 
@@ -92,7 +113,9 @@ export default function SignUp() {
         setCode('');
         await finish();
       } else {
-        form.setErrors({ form: 'This account requires additional verification before it can be activated.' });
+        form.setErrors({
+          form: 'This account requires additional verification before it can be activated.',
+        });
       }
     }, 'We couldn’t verify that code. Try again.');
   }
@@ -111,35 +134,91 @@ export default function SignUp() {
     <AuthScreen>
       {step === 'details' && <AuthTabs active="sign-up" disabled={busy} />}
       {step === 'details' && (
-        <AuthCard title="Join Baseline" description="Create a player account and start building your tour.">
-          <AuthField label="Full name" placeholder="Jamie Miller" value={name} editable={!busy}
-            autoComplete="name" autoCapitalize="words" autoCorrect={false} returnKeyType="next"
+        <AuthCard
+          title="Join Baseline"
+          description="Create a player account and start building your tour."
+        >
+          <AuthField
+            label="Full name"
+            placeholder="Jamie Miller"
+            value={name}
+            editable={!busy}
+            autoComplete="name"
+            autoCapitalize="words"
+            autoCorrect={false}
+            returnKeyType="next"
             onSubmitEditing={() => emailInput.current?.focus()}
-            onChangeText={value => { setName(value); form.clearError('name'); }} error={form.errors.name} />
-          <EmailField ref={emailInput} value={email} editable={!busy} returnKeyType="next"
+            onChangeText={(value) => {
+              setName(value);
+              form.clearError('name');
+            }}
+            error={form.errors.name}
+          />
+          <EmailField
+            ref={emailInput}
+            value={email}
+            editable={!busy}
+            returnKeyType="next"
             onSubmitEditing={() => passwordInput.current?.focus()}
-            onChangeText={value => { setEmail(value); form.clearError('email'); }} error={form.errors.email} />
-          <AuthField ref={passwordInput} label="Password" password placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
-            value={password} editable={!busy} autoComplete="new-password" autoCapitalize="none"
-            autoCorrect={false} returnKeyType="go" onSubmitEditing={createAccount}
-            onChangeText={value => { setPassword(value); form.clearError('password'); }} error={form.errors.password} />
+            onChangeText={(value) => {
+              setEmail(value);
+              form.clearError('email');
+            }}
+            error={form.errors.email}
+          />
+          <AuthField
+            ref={passwordInput}
+            label="Password"
+            password
+            placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
+            value={password}
+            editable={!busy}
+            autoComplete="new-password"
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="go"
+            onSubmitEditing={createAccount}
+            onChangeText={(value) => {
+              setPassword(value);
+              form.clearError('password');
+            }}
+            error={form.errors.password}
+          />
           <AuthError message={form.errors.form} />
           <AuthButton label="Create player account" busy={busy} onPress={createAccount} />
         </AuthCard>
       )}
       {step === 'verify' && (
-        <AuthCard title="Verify your email" description={codeSent
-          ? `Enter the verification code sent to ${email}.`
-          : `Request a verification code for ${email}.`}>
+        <AuthCard
+          title="Verify your email"
+          description={
+            codeSent
+              ? `Enter the verification code sent to ${email}.`
+              : `Request a verification code for ${email}.`
+          }
+        >
           {codeSent && (
-            <CodeField value={code} editable={!busy} returnKeyType="done" onSubmitEditing={verify}
-              onChangeText={value => { setCode(value); form.clearError('code'); }} error={form.errors.code} />
+            <CodeField
+              value={code}
+              editable={!busy}
+              returnKeyType="done"
+              onSubmitEditing={verify}
+              onChangeText={(value) => {
+                setCode(value);
+                form.clearError('code');
+              }}
+              error={form.errors.code}
+            />
           )}
           <AuthError message={form.errors.form} />
           {codeSent && <AuthButton label="Verify and continue" busy={busy} onPress={verify} />}
           <View className="flex-row flex-wrap justify-between">
-            <ResendCode availableAt={cooldown.availableAt} busy={busy} sent={codeSent}
-              onPress={() => void form.run(sendCode, 'We couldn’t send a code. Try again.')} />
+            <ResendCode
+              availableAt={cooldown.availableAt}
+              busy={busy}
+              sent={codeSent}
+              onPress={() => void form.run(sendCode, 'We couldn’t send a code. Try again.')}
+            />
             <AuthAction label="Change email" disabled={busy} onPress={editEmail} />
           </View>
         </AuthCard>
@@ -147,13 +226,20 @@ export default function SignUp() {
       {step === 'finish' && (
         <AuthCard title="Your account is ready" description="Continue to your Baseline tour.">
           <AuthError message={form.errors.form} />
-          <AuthButton label="Continue to Baseline" busy={busy}
-            onPress={() => void form.run(finish, 'We couldn’t start your session. Try again.')} />
+          <AuthButton
+            label="Continue to Baseline"
+            busy={busy}
+            onPress={() => void form.run(finish, 'We couldn’t start your session. Try again.')}
+          />
           <AuthAction label="Back to sign up" disabled={busy} onPress={editEmail} />
         </AuthCard>
       )}
       {Platform.OS === 'web' && <View nativeID="clerk-captcha" />}
-      {step === 'details' && <Text className="auth-helper px-2 text-center">You’ll verify your email before you can sign in.</Text>}
+      {step === 'details' && (
+        <Text className="auth-helper px-2 text-center">
+          You’ll verify your email before you can sign in.
+        </Text>
+      )}
     </AuthScreen>
   );
 }

@@ -1,11 +1,11 @@
-import {View, Text, TouchableOpacity} from "react-native";
+import { View, Text, TouchableOpacity } from 'react-native';
 
-const ListHeading = ({title, eyebrow}: ListHeadingProps) => {
+const ListHeading = ({ title, eyebrow }: ListHeadingProps) => {
   return (
     <View className="list-head">
       <View className="list-text">
         {eyebrow && <Text className="list-eyebrow">{eyebrow}</Text>}
-        <Text className="list-title" >{title}</Text>
+        <Text className="list-title">{title}</Text>
       </View>
 
       <TouchableOpacity>
@@ -13,6 +13,6 @@ const ListHeading = ({title, eyebrow}: ListHeadingProps) => {
       </TouchableOpacity>
     </View>
   );
-}
+};
 
 export default ListHeading;

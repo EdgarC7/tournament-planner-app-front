@@ -2,7 +2,11 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { icons } from '../constants/icons';
 import { formatTournamentDates, getSurfaceColors, type CalendarTournament } from '../lib/calendar';
 
-export default function CalendarEventCard({ event, isNext, onPress }: {
+export default function CalendarEventCard({
+  event,
+  isNext,
+  onPress,
+}: {
   event: CalendarTournament;
   isNext: boolean;
   onPress: () => void;
@@ -12,9 +16,22 @@ export default function CalendarEventCard({ event, isNext, onPress }: {
   const location = `${event.location}, ${event.country}`;
 
   return (
-    <Pressable className="next-event-card active:opacity-70" accessibilityRole="button"
-      accessibilityLabel={[isNext && 'Next tournament', event.name, dates, location,
-        event.surface, event.type, event.status].filter(Boolean).join('. ')} onPress={onPress}>
+    <Pressable
+      className="next-event-card active:opacity-70"
+      accessibilityRole="button"
+      accessibilityLabel={[
+        isNext && 'Next tournament',
+        event.name,
+        dates,
+        location,
+        event.surface,
+        event.type,
+        event.status,
+      ]
+        .filter(Boolean)
+        .join('. ')}
+      onPress={onPress}
+    >
       <View className="flex-row items-center gap-3 p-3">
         <View className="min-w-0 flex-1 gap-1">
           <View className="flex-row flex-wrap items-center gap-2">
@@ -31,10 +48,16 @@ export default function CalendarEventCard({ event, isNext, onPress }: {
         <Image source={icons.chevronRight} className="size-4" resizeMode="contain" />
       </View>
       <View className="flex-row flex-wrap items-center gap-2 border-t border-border px-3 py-2">
-        <Text className="rounded-full px-2 py-0.5 text-xs font-sans-bold"
-          style={{ backgroundColor: surface.fill, color: surface.text }}>{event.surface}</Text>
+        <Text
+          className="rounded-full px-2 py-0.5 text-xs font-sans-bold"
+          style={{ backgroundColor: surface.fill, color: surface.text }}
+        >
+          {event.surface}
+        </Text>
         <Text className="text-xs font-sans-semibold text-primary">{event.type}</Text>
-        <Text className="ml-auto text-xs font-sans-semibold text-muted-foreground">{event.status}</Text>
+        <Text className="ml-auto text-xs font-sans-semibold text-muted-foreground">
+          {event.status}
+        </Text>
       </View>
     </Pressable>
   );

@@ -1,10 +1,7 @@
 import dayjs from 'dayjs';
 
 // Same month: "Jun 16–22" | Different month: "Jun 28 – Jul 4"
-export function formatDateRange(
-  startDate: string | Date,
-  endDate: string | Date
-): string {
+export function formatDateRange(startDate: string | Date, endDate: string | Date): string {
   const start = dayjs(startDate);
   const end = dayjs(endDate);
 

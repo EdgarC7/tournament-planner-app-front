@@ -1,7 +1,7 @@
 import { useAuth, useUser } from '@clerk/expo';
 import { Text, View } from 'react-native';
-import { SafeAreaView as RNSafeAreaView} from "react-native-safe-area-context";
-import {styled} from "nativewind";
+import { SafeAreaView as RNSafeAreaView } from 'react-native-safe-area-context';
+import { styled } from 'nativewind';
 import { AuthButton, AuthError } from '../../../components/AuthForm';
 import { useAuthForm } from '../../../lib/auth';
 
@@ -14,13 +14,18 @@ export default function Profile() {
 
   return (
     <SafeAreaView className="flex-1 p-5">
-      <Text className="list-title" accessibilityRole="header">Profile</Text>
+      <Text className="list-title" accessibilityRole="header">
+        Profile
+      </Text>
       <View className="auth-card mt-5 gap-3">
         {user?.fullName && <Text className="auth-label">{user.fullName}</Text>}
         <Text className="auth-subtitle">{user?.primaryEmailAddress?.emailAddress}</Text>
         <AuthError message={form.errors.form} />
-        <AuthButton label="Sign out" busy={form.busy}
-          onPress={() => void form.run(() => signOut(), 'We couldn’t sign you out. Try again.')} />
+        <AuthButton
+          label="Sign out"
+          busy={form.busy}
+          onPress={() => void form.run(() => signOut(), 'We couldn’t sign you out. Try again.')}
+        />
       </View>
     </SafeAreaView>
   );

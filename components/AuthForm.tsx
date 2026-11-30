@@ -4,8 +4,16 @@ import { StatusBar } from 'expo-status-bar';
 import { styled } from 'nativewind';
 import { useEffect, useId, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
-  ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable,
-  ScrollView, Text, TextInput, View, type TextInputProps,
+  ActivityIndicator,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  type TextInputProps,
 } from 'react-native';
 import { SafeAreaView as RNSafeAreaView } from 'react-native-safe-area-context';
 import { icons } from '../constants/icons';
@@ -18,7 +26,10 @@ export function AuthScreen({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView className="auth-safe-area">
       <StatusBar style="dark" />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <ScrollView
           className="auth-scroll"
           contentContainerClassName="auth-content"
@@ -34,7 +45,12 @@ export function AuthScreen({ children }: { children: ReactNode }) {
               </View>
               <View className="auth-logo-wrap">
                 <View className="auth-logo-mark">
-                  <Image source={icons.tennisBall} resizeMode="contain" style={{ width: 20, height: 20 }} accessible={false} />
+                  <Image
+                    source={icons.tennisBall}
+                    resizeMode="contain"
+                    style={{ width: 20, height: 20 }}
+                    accessible={false}
+                  />
                 </View>
                 <Text className="auth-wordmark">Baseline</Text>
               </View>
@@ -54,7 +70,13 @@ const destinations = [
   { mode: 'sign-up', label: 'Create account', href: '/(auth)/sign-up' },
 ] as const satisfies readonly { mode: string; label: string; href: Href }[];
 
-export function AuthTabs({ active, disabled }: { active: 'sign-in' | 'sign-up'; disabled: boolean }) {
+export function AuthTabs({
+  active,
+  disabled,
+}: {
+  active: 'sign-in' | 'sign-up';
+  disabled: boolean;
+}) {
   return (
     <View className="auth-tabs">
       {destinations.map(({ mode, label, href }) => {
@@ -66,25 +88,41 @@ export function AuthTabs({ active, disabled }: { active: 'sign-in' | 'sign-up'; 
             accessibilityState={{ selected, disabled: disabled && !selected }}
             disabled={disabled || selected}
           >
-            <Text className={clsx('auth-tab-text', selected && 'auth-tab-text-active')}>{label}</Text>
+            <Text className={clsx('auth-tab-text', selected && 'auth-tab-text-active')}>
+              {label}
+            </Text>
           </Pressable>
         );
 
-        return selected || disabled ? <View key={mode} className="flex-1">{segment}</View> : (
-          <Link key={mode} href={href} replace asChild>{segment}</Link>
+        return selected || disabled ? (
+          <View key={mode} className="flex-1">
+            {segment}
+          </View>
+        ) : (
+          <Link key={mode} href={href} replace asChild>
+            {segment}
+          </Link>
         );
       })}
     </View>
   );
 }
 
-export function AuthCard({ title, description, children }: {
-  title: string; description: string; children?: ReactNode;
+export function AuthCard({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children?: ReactNode;
 }) {
   return (
     <View className="auth-card">
       <View className="mb-5 gap-1">
-        <Text className="auth-title" accessibilityRole="header">{title}</Text>
+        <Text className="auth-title" accessibilityRole="header">
+          {title}
+        </Text>
         <Text className="auth-subtitle">{description}</Text>
       </View>
       <View className="auth-form">{children}</View>
@@ -92,8 +130,16 @@ export function AuthCard({ title, description, children }: {
   );
 }
 
-export function AuthField({ label, error, password, ...props }: TextInputProps & {
-  label: string; error?: string; password?: boolean; ref?: Ref<AuthInput>;
+export function AuthField({
+  label,
+  error,
+  password,
+  ...props
+}: TextInputProps & {
+  label: string;
+  error?: string;
+  password?: boolean;
+  ref?: Ref<AuthInput>;
 }) {
   const labelId = useId();
   const [visible, setVisible] = useState(false);
@@ -101,8 +147,16 @@ export function AuthField({ label, error, password, ...props }: TextInputProps &
 
   return (
     <View className="auth-field">
-      <Text nativeID={labelId} className="auth-label">{label}</Text>
-      <View className={clsx('auth-input-frame', focused && 'auth-input-focused', error && 'auth-input-error')}>
+      <Text nativeID={labelId} className="auth-label">
+        {label}
+      </Text>
+      <View
+        className={clsx(
+          'auth-input-frame',
+          focused && 'auth-input-focused',
+          error && 'auth-input-error',
+        )}
+      >
         <TextInput
           {...props}
           className="auth-input"
@@ -118,7 +172,7 @@ export function AuthField({ label, error, password, ...props }: TextInputProps &
             className="auth-text-action"
             accessibilityRole="button"
             accessibilityLabel={visible ? 'Hide password' : 'Show password'}
-            onPress={() => setVisible(current => !current)}
+            onPress={() => setVisible((current) => !current)}
             disabled={props.editable === false}
           >
             <Text className="auth-link">{visible ? 'Hide' : 'Show'}</Text>
@@ -132,25 +186,52 @@ export function AuthField({ label, error, password, ...props }: TextInputProps &
 
 export function EmailField(props: Omit<Parameters<typeof AuthField>[0], 'label'>) {
   return (
-    <AuthField label="Email" placeholder="you@example.com" autoCapitalize="none"
-      autoComplete="email" autoCorrect={false} keyboardType="email-address" {...props} />
+    <AuthField
+      label="Email"
+      placeholder="you@example.com"
+      autoCapitalize="none"
+      autoComplete="email"
+      autoCorrect={false}
+      keyboardType="email-address"
+      {...props}
+    />
   );
 }
 
-export function CodeField({ onChangeText, ...props }: Omit<Parameters<typeof AuthField>[0], 'label'>) {
+export function CodeField({
+  onChangeText,
+  ...props
+}: Omit<Parameters<typeof AuthField>[0], 'label'>) {
   return (
-    <AuthField label="Verification code" placeholder="6-digit code" keyboardType="number-pad"
-      autoComplete="one-time-code" onChangeText={value => onChangeText?.(value.replace(/\D/g, '').slice(0, 6))}
-      {...props} />
+    <AuthField
+      label="Verification code"
+      placeholder="6-digit code"
+      keyboardType="number-pad"
+      autoComplete="one-time-code"
+      onChangeText={(value) => onChangeText?.(value.replace(/\D/g, '').slice(0, 6))}
+      {...props}
+    />
   );
 }
 
 export function AuthError({ message }: { message?: string }) {
   if (!message) return null;
-  return <Text className="auth-error" accessibilityRole="alert" accessibilityLiveRegion="polite">{message}</Text>;
+  return (
+    <Text className="auth-error" accessibilityRole="alert" accessibilityLiveRegion="polite">
+      {message}
+    </Text>
+  );
 }
 
-export function AuthButton({ label, busy, onPress }: { label: string; busy: boolean; onPress: () => void }) {
+export function AuthButton({
+  label,
+  busy,
+  onPress,
+}: {
+  label: string;
+  busy: boolean;
+  onPress: () => void;
+}) {
   return (
     <Pressable
       className={clsx('auth-button', busy && 'auth-button-disabled')}
@@ -165,19 +246,38 @@ export function AuthButton({ label, busy, onPress }: { label: string; busy: bool
   );
 }
 
-export function AuthAction({ label, onPress, disabled }: {
-  label: string; onPress: () => void; disabled?: boolean;
+export function AuthAction({
+  label,
+  onPress,
+  disabled,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
 }) {
   return (
-    <Pressable className="auth-text-action" accessibilityRole="button"
-      accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}>
+    <Pressable
+      className="auth-text-action"
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+    >
       <Text className={clsx('auth-link', disabled && 'opacity-60')}>{label}</Text>
     </Pressable>
   );
 }
 
-export function ResendCode({ availableAt, busy, onPress, sent }: {
-  availableAt: number; busy: boolean; onPress: () => void; sent: boolean;
+export function ResendCode({
+  availableAt,
+  busy,
+  onPress,
+  sent,
+}: {
+  availableAt: number;
+  busy: boolean;
+  onPress: () => void;
+  sent: boolean;
 }) {
   const [now, setNow] = useState(Date.now);
 
@@ -189,7 +289,10 @@ export function ResendCode({ availableAt, busy, onPress, sent }: {
 
   const remaining = Math.max(0, Math.ceil((availableAt - now) / 1_000));
   return (
-    <AuthAction label={remaining ? `Resend code in ${remaining}s` : sent ? 'Resend code' : 'Send code'}
-      disabled={busy || remaining > 0} onPress={onPress} />
+    <AuthAction
+      label={remaining ? `Resend code in ${remaining}s` : sent ? 'Resend code' : 'Send code'}
+      disabled={busy || remaining > 0}
+      onPress={onPress}
+    />
   );
 }

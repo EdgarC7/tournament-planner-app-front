@@ -8,16 +8,20 @@ export const calendarSurfaces = {
 };
 
 export function getSurfaceColors(surface: string) {
-  return Object.entries(calendarSurfaces).find(
-    ([name]) => name.toLowerCase() === surface.trim().toLowerCase(),
-  )?.[1] ?? { fill: '#e7e9ec', text: '#384152' };
+  return (
+    Object.entries(calendarSurfaces).find(
+      ([name]) => name.toLowerCase() === surface.trim().toLowerCase(),
+    )?.[1] ?? { fill: '#e7e9ec', text: '#384152' }
+  );
 }
 
 export function formatTournamentDates(start: Dayjs, end: Dayjs) {
   if (!start.isSame(end, 'year')) {
     return `${start.format('MMM D, YYYY')} – ${end.format('MMM D, YYYY')}`;
   }
-  return start.isSame(end, 'day') ? start.format('MMM D') : formatDateRange(start.toDate(), end.toDate());
+  return start.isSame(end, 'day')
+    ? start.format('MMM D')
+    : formatDateRange(start.toDate(), end.toDate());
 }
 
 export function dateKey(date: Dayjs) {
@@ -25,30 +29,40 @@ export function dateKey(date: Dayjs) {
 }
 
 export function prepareTournaments(events: CalendarEventCardProps[]) {
-  return events.map(event => ({
-    ...event,
-    start: dayjs(event.startDate).startOf('day'),
-    end: dayjs(event.endDate).startOf('day'),
-    deadline: event.registrationDeadline == null
-      ? undefined
-      : dayjs(event.registrationDeadline).startOf('day'),
-  })).sort((first, second) => first.start.valueOf() - second.start.valueOf());
+  return events
+    .map((event) => ({
+      ...event,
+      start: dayjs(event.startDate).startOf('day'),
+      end: dayjs(event.endDate).startOf('day'),
+      deadline:
+        event.registrationDeadline == null
+          ? undefined
+          : dayjs(event.registrationDeadline).startOf('day'),
+    }))
+    .sort((first, second) => first.start.valueOf() - second.start.valueOf());
 }
 
 export type CalendarTournament = ReturnType<typeof prepareTournaments>[number];
 
-export function rangesOverlap(firstStart: Dayjs, firstEnd: Dayjs, secondStart: Dayjs, secondEnd: Dayjs) {
+export function rangesOverlap(
+  firstStart: Dayjs,
+  firstEnd: Dayjs,
+  secondStart: Dayjs,
+  secondEnd: Dayjs,
+) {
   return !firstEnd.isBefore(secondStart) && !secondEnd.isBefore(firstStart);
 }
 
 export function getConflicts(event: CalendarTournament, tournaments: CalendarTournament[]) {
-  return tournaments.filter(other => other.id !== event.id &&
-    rangesOverlap(event.start, event.end, other.start, other.end));
+  return tournaments.filter(
+    (other) =>
+      other.id !== event.id && rangesOverlap(event.start, event.end, other.start, other.end),
+  );
 }
 
 export function getYearTournaments(tournaments: CalendarTournament[], yearStart: Dayjs) {
   const yearEnd = yearStart.add(1, 'year').subtract(1, 'day');
-  return tournaments.filter(event => rangesOverlap(event.start, event.end, yearStart, yearEnd));
+  return tournaments.filter((event) => rangesOverlap(event.start, event.end, yearStart, yearEnd));
 }
 
 export interface CalendarDay {
@@ -74,7 +88,7 @@ export function getCalendarDays(tournaments: CalendarTournament[], yearStart: Da
     }
     if (!rangesOverlap(event.start, event.end, yearStart, yearEnd)) continue;
 
-    const freeLane = laneEnds.findIndex(end => end.isBefore(event.start));
+    const freeLane = laneEnds.findIndex((end) => end.isBefore(event.start));
     const lane = freeLane === -1 ? laneEnds.length : freeLane;
     laneEnds[lane] = event.end;
 

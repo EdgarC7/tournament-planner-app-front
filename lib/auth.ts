@@ -60,7 +60,7 @@ export function useAuthForm() {
   const inFlight = useRef(false);
 
   function clearError(field: AuthFieldName) {
-    setErrors(current => ({ ...current, [field]: undefined, form: undefined }));
+    setErrors((current) => ({ ...current, [field]: undefined, form: undefined }));
   }
 
   async function run(action: () => Promise<void>, fallback: string) {
@@ -74,9 +74,17 @@ export function useAuthForm() {
     } catch (error) {
       const code = authErrorCode(error);
       let target: AuthFieldName = 'form';
-      if (['form_password_pwned', 'form_password_length_too_short', 'form_password_length_too_long',
-        'form_password_size_in_bytes_exceeded', 'form_password_validation_failed',
-        'form_password_not_strong_enough'].includes(code)) target = 'password';
+      if (
+        [
+          'form_password_pwned',
+          'form_password_length_too_short',
+          'form_password_length_too_long',
+          'form_password_size_in_bytes_exceeded',
+          'form_password_validation_failed',
+          'form_password_not_strong_enough',
+        ].includes(code)
+      )
+        target = 'password';
       if (code === 'form_identifier_exists') target = 'email';
       if (code === 'form_code_incorrect' || code === 'verification_expired') target = 'code';
       setErrors({ [target]: errorMessage(code, fallback) });

@@ -1,10 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+@import 'tailwindcss';
 
 :root {
   color: #17221c;
   background: #e8ece8;
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-synthesis: none;
 }
 
@@ -68,7 +68,7 @@
 .brand strong {
   display: block;
   font:
-    800 18px/1 "Manrope",
+    800 18px/1 'Manrope',
     sans-serif;
   letter-spacing: -0.6px;
 }
@@ -189,7 +189,7 @@
 }
 .result-heading span {
   font:
-    800 15px "Manrope",
+    800 15px 'Manrope',
     sans-serif;
 }
 .result-heading small {
@@ -234,7 +234,7 @@
   color: #60351e;
   background: #f1c0a1;
   font:
-    800 10px "Manrope",
+    800 10px 'Manrope',
     sans-serif;
   letter-spacing: 0.4px;
 }
@@ -269,7 +269,7 @@
 .card-main h3 {
   margin-top: 10px;
   font:
-    800 17px/1.15 "Manrope",
+    800 17px/1.15 'Manrope',
     sans-serif;
   letter-spacing: -0.3px;
 }
@@ -416,7 +416,7 @@
   font-weight: 800;
 }
 .bottom-nav button.active:before {
-  content: "";
+  content: '';
   position: absolute;
   top: -7px;
   width: 24px;
@@ -439,7 +439,7 @@
   background: #bf6847;
 }
 .detail-hero:after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -536,7 +536,7 @@
 }
 .hero-copy h1 {
   font:
-    800 31px/1.05 "Manrope",
+    800 31px/1.05 'Manrope',
     sans-serif;
   letter-spacing: -1.2px;
 }
@@ -571,7 +571,7 @@
   font-weight: 800;
 }
 .date-box strong {
-  font: 800 26px/1.1 "Manrope";
+  font: 800 26px/1.1 'Manrope';
 }
 .date-box span {
   color: #899189;
@@ -589,7 +589,7 @@
 }
 .date-line:before,
 .date-line:after {
-  content: "";
+  content: '';
   flex: 1;
   height: 1px;
   background: #d9ded8;
@@ -661,7 +661,7 @@
   font-weight: 800;
 }
 .deadline-date b {
-  font: 800 19px "Manrope";
+  font: 800 19px 'Manrope';
 }
 .deadline-card small {
   display: block;
@@ -686,7 +686,7 @@
   align-items: center;
 }
 .section-title h2 {
-  font: 800 15px "Manrope";
+  font: 800 15px 'Manrope';
 }
 .fit-section,
 .travel-section {
@@ -837,7 +837,7 @@
 }
 .calendar-header h1 {
   margin-top: 4px;
-  font: 800 20px/1 "Manrope";
+  font: 800 20px/1 'Manrope';
   letter-spacing: -0.5px;
 }
 .calendar-header button {
@@ -870,7 +870,7 @@
   border: 0;
 }
 .tour-summary strong {
-  font: 800 14px "Manrope";
+  font: 800 14px 'Manrope';
 }
 .tour-summary span {
   margin-top: 2px;
@@ -925,7 +925,7 @@
   border-right: 1px solid #dfe3dd;
 }
 .week-label:after {
-  content: "";
+  content: '';
   position: absolute;
   right: -4px;
   top: 16px;
@@ -943,7 +943,7 @@
 }
 .week-label b {
   margin-top: 7px;
-  font: 800 15px "Manrope";
+  font: 800 15px 'Manrope';
 }
 .week-label span {
   color: #9da39d;
@@ -986,7 +986,7 @@
 .timeline-event strong {
   display: block;
   margin-top: 7px;
-  font: 800 17px "Manrope";
+  font: 800 17px 'Manrope';
 }
 .timeline-event > small {
   display: block;

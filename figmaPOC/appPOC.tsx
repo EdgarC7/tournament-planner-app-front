@@ -1,26 +1,26 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode } from 'react';
 
-type Screen = "chat" | "detail" | "calendar";
+type Screen = 'chat' | 'detail' | 'calendar';
 type IconName =
-  | "arrow-left"
-  | "calendar"
-  | "check"
-  | "chevron-left"
-  | "chevron-right"
-  | "clock"
-  | "compass"
-  | "external"
-  | "flag"
-  | "home"
-  | "map"
-  | "message"
-  | "more"
-  | "plane"
-  | "plus"
-  | "send"
-  | "sparkles"
-  | "user"
-  | "wallet";
+  | 'arrow-left'
+  | 'calendar'
+  | 'check'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'clock'
+  | 'compass'
+  | 'external'
+  | 'flag'
+  | 'home'
+  | 'map'
+  | 'message'
+  | 'more'
+  | 'plane'
+  | 'plus'
+  | 'send'
+  | 'sparkles'
+  | 'user'
+  | 'wallet';
 
 function Icon({
   name,
@@ -32,7 +32,7 @@ function Icon({
   strokeWidth?: number;
 }) {
   const paths: Record<IconName, ReactNode> = {
-    "arrow-left": (
+    'arrow-left': (
       <>
         <path d="m15 18-6-6 6-6" />
         <path d="M9 12h10" />
@@ -45,8 +45,8 @@ function Icon({
       </>
     ),
     check: <path d="m5 12 4 4L19 6" />,
-    "chevron-left": <path d="m15 18-6-6 6-6" />,
-    "chevron-right": <path d="m9 18 6-6-6-6" />,
+    'chevron-left': <path d="m15 18-6-6 6-6" />,
+    'chevron-right': <path d="m9 18 6-6-6-6" />,
     clock: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -146,39 +146,39 @@ function Icon({
 const tournaments = [
   {
     id: 1,
-    level: "M15",
-    title: "M15 Saarlouis",
-    city: "Saarlouis, Germany",
-    dates: "Jun 16 – 22",
-    surface: "Clay",
-    deadline: "Jun 5",
-    prize: "$15,000",
-    entry: "ITF Entry",
-    color: "clay",
+    level: 'M15',
+    title: 'M15 Saarlouis',
+    city: 'Saarlouis, Germany',
+    dates: 'Jun 16 – 22',
+    surface: 'Clay',
+    deadline: 'Jun 5',
+    prize: '$15,000',
+    entry: 'ITF Entry',
+    color: 'clay',
   },
   {
     id: 2,
-    level: "M25",
-    title: "M25 Kamen",
-    city: "Kamen, Germany",
-    dates: "Jun 23 – 29",
-    surface: "Clay",
-    deadline: "Jun 12",
-    prize: "$25,000",
-    entry: "ITF Entry",
-    color: "lime",
+    level: 'M25',
+    title: 'M25 Kamen',
+    city: 'Kamen, Germany',
+    dates: 'Jun 23 – 29',
+    surface: 'Clay',
+    deadline: 'Jun 12',
+    prize: '$25,000',
+    entry: 'ITF Entry',
+    color: 'lime',
   },
   {
     id: 3,
-    level: "M15",
-    title: "M15 Alkmaar",
-    city: "Alkmaar, Netherlands",
-    dates: "Jun 30 – Jul 6",
-    surface: "Clay",
-    deadline: "Jun 19",
-    prize: "$15,000",
-    entry: "ITF Entry",
-    color: "blue",
+    level: 'M15',
+    title: 'M15 Alkmaar',
+    city: 'Alkmaar, Netherlands',
+    dates: 'Jun 30 – Jul 6',
+    surface: 'Clay',
+    deadline: 'Jun 19',
+    prize: '$15,000',
+    entry: 'ITF Entry',
+    color: 'blue',
   },
 ];
 
@@ -226,13 +226,13 @@ function TournamentCard({
         </div>
       </button>
       <div className="card-actions">
-        <button className={added ? "add-button added" : "add-button"} onClick={onAdd}>
-          <Icon name={added ? "check" : "plus"} size={17} />
-          {added ? "Added to tour" : "Add to my tour"}
+        <button className={added ? 'add-button added' : 'add-button'} onClick={onAdd}>
+          <Icon name={added ? 'check' : 'plus'} size={17} />
+          {added ? 'Added to tour' : 'Add to my tour'}
         </button>
         <button
           className="register-icon"
-          onClick={() => window.open("https://www.itftennis.com/en/tournament-calendar/", "_blank")}
+          onClick={() => window.open('https://www.itftennis.com/en/tournament-calendar/', '_blank')}
           aria-label="Open official tournament page"
         >
           <Icon name="external" size={18} />
@@ -252,22 +252,22 @@ function BottomNav({
   notify: (s: string) => void;
 }) {
   const items: { icon: IconName; label: string; target?: Screen }[] = [
-    { icon: "message", label: "Chat", target: "chat" },
-    { icon: "calendar", label: "Calendar", target: "calendar" },
-    { icon: "compass", label: "Explore" },
-    { icon: "flag", label: "My tour" },
-    { icon: "user", label: "Profile" },
+    { icon: 'message', label: 'Chat', target: 'chat' },
+    { icon: 'calendar', label: 'Calendar', target: 'calendar' },
+    { icon: 'compass', label: 'Explore' },
+    { icon: 'flag', label: 'My tour' },
+    { icon: 'user', label: 'Profile' },
   ];
   return (
     <nav className="bottom-nav">
       {items.map((item) => {
         const active = item.target
-          ? screen === item.target || (screen === "detail" && item.target === "chat")
+          ? screen === item.target || (screen === 'detail' && item.target === 'chat')
           : false;
         return (
           <button
             key={item.label}
-            className={active ? "active" : ""}
+            className={active ? 'active' : ''}
             onClick={() =>
               item.target ? setScreen(item.target) : notify(`${item.label} is coming next`)
             }
@@ -290,7 +290,7 @@ function ChatScreen({
   toggleAdded: (id: number) => void;
   openDetail: () => void;
 }) {
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
   return (
     <>
@@ -355,14 +355,14 @@ function ChatScreen({
         </div>
         {sent && (
           <div className="user-message short">
-            {message || "Can you show me a hard court option?"}
+            {message || 'Can you show me a hard court option?'}
           </div>
         )}
       </main>
       <div className="composer-wrap">
         <div className="suggestions">
-          <button onClick={() => setMessage("Show cheaper options")}>Show cheaper options</button>
-          <button onClick={() => setMessage("Only M15 events")}>Only M15 events</button>
+          <button onClick={() => setMessage('Show cheaper options')}>Show cheaper options</button>
+          <button onClick={() => setMessage('Only M15 events')}>Only M15 events</button>
         </div>
         <form
           className="composer"
@@ -518,13 +518,13 @@ function DetailScreen({
         </section>
       </div>
       <div className="detail-actions">
-        <button className={added ? "tour-action added" : "tour-action"} onClick={toggleAdded}>
-          <Icon name={added ? "check" : "plus"} size={18} />
-          {added ? "Added to tour" : "Add to tour"}
+        <button className={added ? 'tour-action added' : 'tour-action'} onClick={toggleAdded}>
+          <Icon name={added ? 'check' : 'plus'} size={18} />
+          {added ? 'Added to tour' : 'Add to tour'}
         </button>
         <button
           className="primary-action"
-          onClick={() => window.open("https://www.itftennis.com/en/tournament-calendar/", "_blank")}
+          onClick={() => window.open('https://www.itftennis.com/en/tournament-calendar/', '_blank')}
         >
           Register <Icon name="external" size={17} />
         </button>
@@ -535,7 +535,7 @@ function DetailScreen({
 
 function CalendarScreen({ openDetail }: { openDetail: () => void }) {
   const [week, setWeek] = useState(0);
-  const weeks = ["June 16 – 22", "June 23 – 29", "June 30 – July 6"];
+  const weeks = ['June 16 – 22', 'June 23 – 29', 'June 30 – July 6'];
   return (
     <>
       <header className="calendar-header">
@@ -658,37 +658,37 @@ function CalendarScreen({ openDetail }: { openDetail: () => void }) {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>("chat");
+  const [screen, setScreen] = useState<Screen>('chat');
   const [added, setAdded] = useState<number[]>([1, 2]);
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState('');
   const toggleAdded = (id: number) =>
     setAdded((items) =>
       items.includes(id) ? items.filter((item) => item !== id) : [...items, id],
     );
   const notify = (text: string) => {
     setToast(text);
-    window.setTimeout(() => setToast(""), 1800);
+    window.setTimeout(() => setToast(''), 1800);
   };
 
   return (
     <div className="app-shell">
       <div className="phone-app">
-        {screen === "chat" && (
+        {screen === 'chat' && (
           <ChatScreen
             added={added}
             toggleAdded={toggleAdded}
-            openDetail={() => setScreen("detail")}
+            openDetail={() => setScreen('detail')}
           />
         )}
-        {screen === "detail" && (
+        {screen === 'detail' && (
           <DetailScreen
             added={added.includes(1)}
             toggleAdded={() => toggleAdded(1)}
-            goBack={() => setScreen("chat")}
+            goBack={() => setScreen('chat')}
           />
         )}
-        {screen === "calendar" && <CalendarScreen openDetail={() => setScreen("detail")} />}
-        {screen !== "detail" && <BottomNav screen={screen} setScreen={setScreen} notify={notify} />}
+        {screen === 'calendar' && <CalendarScreen openDetail={() => setScreen('detail')} />}
+        {screen !== 'detail' && <BottomNav screen={screen} setScreen={setScreen} notify={notify} />}
         {toast && <div className="toast">{toast}</div>}
       </div>
     </div>

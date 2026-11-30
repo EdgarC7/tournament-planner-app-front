@@ -2,18 +2,36 @@ import { useSignIn } from '@clerk/expo';
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import {
-  AuthAction, AuthButton, AuthCard, AuthError, AuthField, AuthScreen, AuthTabs,
-  CodeField, EmailField, ResendCode, type AuthInput,
+  AuthAction,
+  AuthButton,
+  AuthCard,
+  AuthError,
+  AuthField,
+  AuthScreen,
+  AuthTabs,
+  CodeField,
+  EmailField,
+  ResendCode,
+  type AuthInput,
 } from '../../../components/AuthForm';
 import {
-  authErrorCode, isEmail, isEmailCode, MIN_PASSWORD_LENGTH, PASSWORD_LENGTH_MESSAGE, requireClerkSuccess,
-  useAuthForm, useResendCooldown,
+  authErrorCode,
+  isEmail,
+  isEmailCode,
+  MIN_PASSWORD_LENGTH,
+  PASSWORD_LENGTH_MESSAGE,
+  requireClerkSuccess,
+  useAuthForm,
+  useResendCooldown,
 } from '../../../lib/auth';
 
 const factors = {
   email_code: { label: 'Email', instructions: 'Enter the code from your email.' },
   phone_code: { label: 'Text message', instructions: 'Enter the code from your text message.' },
-  totp: { label: 'Authenticator app', instructions: 'Enter the current code from your authenticator app.' },
+  totp: {
+    label: 'Authenticator app',
+    instructions: 'Enter the current code from your authenticator app.',
+  },
   backup_code: { label: 'Backup code', instructions: 'Enter one of your unused backup codes.' },
 } as const;
 type Factor = keyof typeof factors;
@@ -33,8 +51,9 @@ export default function SignIn() {
   const [hasResetAttempt, setHasResetAttempt] = useState(false);
   const passwordInput = useRef<AuthInput>(null);
 
-  const offeredFactors = Object.keys(factors).filter((strategy): strategy is Factor =>
-    !!signIn.supportedSecondFactors?.some(offered => offered.strategy === strategy),
+  const offeredFactors = Object.keys(factors).filter(
+    (strategy): strategy is Factor =>
+      !!signIn.supportedSecondFactors?.some((offered) => offered.strategy === strategy),
   );
 
   async function signInNextStep() {
@@ -48,8 +67,9 @@ export default function SignIn() {
       return;
     }
     if (signIn.status === 'needs_client_trust' || signIn.status === 'needs_second_factor') {
-      const nextFactor = Object.keys(factors).find((strategy): strategy is Factor =>
-        !!signIn.supportedSecondFactors?.some(offered => offered.strategy === strategy),
+      const nextFactor = Object.keys(factors).find(
+        (strategy): strategy is Factor =>
+          !!signIn.supportedSecondFactors?.some((offered) => offered.strategy === strategy),
       );
       if (nextFactor) {
         await selectFactor(nextFactor);
@@ -142,7 +162,9 @@ export default function SignIn() {
     void form.run(async () => {
       if (isReset) {
         if (!hasResetAttempt) {
-          form.setErrors({ code: 'That code is invalid or expired. Check your email address and request a new code.' });
+          form.setErrors({
+            code: 'That code is invalid or expired. Check your email address and request a new code.',
+          });
           return;
         }
         requireClerkSuccess(await signIn.resetPasswordEmailCode.verifyCode({ code: value }));
@@ -167,9 +189,12 @@ export default function SignIn() {
       return;
     }
     void form.run(async () => {
-      requireClerkSuccess(await signIn.resetPasswordEmailCode.submitPassword({
-        password, signOutOfOtherSessions: true,
-      }));
+      requireClerkSuccess(
+        await signIn.resetPasswordEmailCode.submitPassword({
+          password,
+          signOutOfOtherSessions: true,
+        }),
+      );
       setPassword('');
       await signInNextStep();
     }, 'We couldn’t update your password. Try again.');
@@ -197,13 +222,35 @@ export default function SignIn() {
       {step === 'credentials' && <AuthTabs active="sign-in" disabled={busy} />}
       {step === 'credentials' && (
         <AuthCard title="Welcome back" description="Sign in to pick up where you left off.">
-          <EmailField value={email} editable={!busy} returnKeyType="next"
+          <EmailField
+            value={email}
+            editable={!busy}
+            returnKeyType="next"
             onSubmitEditing={() => passwordInput.current?.focus()}
-            onChangeText={value => { setEmail(value); form.clearError('email'); }} error={form.errors.email} />
-          <AuthField ref={passwordInput} label="Password" password placeholder="Enter your password"
-            value={password} editable={!busy} autoComplete="current-password" autoCapitalize="none"
-            autoCorrect={false} returnKeyType="go" onSubmitEditing={submitCredentials}
-            onChangeText={value => { setPassword(value); form.clearError('password'); }} error={form.errors.password} />
+            onChangeText={(value) => {
+              setEmail(value);
+              form.clearError('email');
+            }}
+            error={form.errors.email}
+          />
+          <AuthField
+            ref={passwordInput}
+            label="Password"
+            password
+            placeholder="Enter your password"
+            value={password}
+            editable={!busy}
+            autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="go"
+            onSubmitEditing={submitCredentials}
+            onChangeText={(value) => {
+              setPassword(value);
+              form.clearError('password');
+            }}
+            error={form.errors.password}
+          />
           <AuthError message={form.errors.form} />
           <AuthButton label="Sign in to Baseline" busy={busy} onPress={submitCredentials} />
           <View className="items-center">
@@ -212,51 +259,130 @@ export default function SignIn() {
         </AuthCard>
       )}
       {step === 'recovery' && (
-        <AuthCard title="Reset your password" description="Enter the email address for your Baseline account.">
-          <EmailField value={email} editable={!busy} returnKeyType="go" onSubmitEditing={startRecovery}
-            onChangeText={value => { setEmail(value); form.clearError('email'); }} error={form.errors.email} />
+        <AuthCard
+          title="Reset your password"
+          description="Enter the email address for your Baseline account."
+        >
+          <EmailField
+            value={email}
+            editable={!busy}
+            returnKeyType="go"
+            onSubmitEditing={startRecovery}
+            onChangeText={(value) => {
+              setEmail(value);
+              form.clearError('email');
+            }}
+            error={form.errors.email}
+          />
           <AuthError message={form.errors.form} />
           <AuthButton label="Send reset code" busy={busy} onPress={startRecovery} />
           <AuthAction label="Back to sign in" disabled={busy} onPress={() => goTo('credentials')} />
         </AuthCard>
       )}
       {(step === 'reset-code' || challenge) && (
-        <AuthCard title={challenge ? 'Verify your sign-in' : 'Check your email'}
-          description={challenge
-            ? canVerify ? factors[factor].instructions : `Request a code by ${factor === 'email_code' ? 'email' : 'text message'}.`
-            : `If there’s an account for ${email}, it will receive a reset code.`}>
-          {canVerify && (challenge && factor === 'backup_code' ? (
-            <AuthField label="Backup code" value={code} autoCapitalize="none" autoCorrect={false}
-              editable={!busy} returnKeyType="go" onSubmitEditing={verifyCode}
-              onChangeText={value => { setCode(value); form.clearError('code'); }} error={form.errors.code} />
-          ) : (
-            <CodeField value={code} editable={!busy} returnKeyType="done" onSubmitEditing={verifyCode}
-              onChangeText={value => { setCode(value); form.clearError('code'); }} error={form.errors.code} />
-          ))}
+        <AuthCard
+          title={challenge ? 'Verify your sign-in' : 'Check your email'}
+          description={
+            challenge
+              ? canVerify
+                ? factors[factor].instructions
+                : `Request a code by ${factor === 'email_code' ? 'email' : 'text message'}.`
+              : `If there’s an account for ${email}, it will receive a reset code.`
+          }
+        >
+          {canVerify &&
+            (challenge && factor === 'backup_code' ? (
+              <AuthField
+                label="Backup code"
+                value={code}
+                autoCapitalize="none"
+                autoCorrect={false}
+                editable={!busy}
+                returnKeyType="go"
+                onSubmitEditing={verifyCode}
+                onChangeText={(value) => {
+                  setCode(value);
+                  form.clearError('code');
+                }}
+                error={form.errors.code}
+              />
+            ) : (
+              <CodeField
+                value={code}
+                editable={!busy}
+                returnKeyType="done"
+                onSubmitEditing={verifyCode}
+                onChangeText={(value) => {
+                  setCode(value);
+                  form.clearError('code');
+                }}
+                error={form.errors.code}
+              />
+            ))}
           <AuthError message={form.errors.form} />
           {canVerify && <AuthButton label="Verify and continue" busy={busy} onPress={verifyCode} />}
           <View className="flex-row flex-wrap justify-between">
             {(!challenge || deliveredFactor) && (
-              <ResendCode availableAt={cooldown.availableAt} busy={busy} sent={!challenge || codeSent}
-                onPress={challenge
-                  ? () => void form.run(() => sendFactorCode(factor), 'We couldn’t send a code. Try again.')
-                  : resendRecoveryCode} />
+              <ResendCode
+                availableAt={cooldown.availableAt}
+                busy={busy}
+                sent={!challenge || codeSent}
+                onPress={
+                  challenge
+                    ? () =>
+                        void form.run(
+                          () => sendFactorCode(factor),
+                          'We couldn’t send a code. Try again.',
+                        )
+                    : resendRecoveryCode
+                }
+              />
             )}
-            <AuthAction label={challenge ? 'Back to sign in' : 'Change email'} disabled={busy}
-              onPress={() => goTo(challenge ? 'credentials' : 'recovery')} />
+            <AuthAction
+              label={challenge ? 'Back to sign in' : 'Change email'}
+              disabled={busy}
+              onPress={() => goTo(challenge ? 'credentials' : 'recovery')}
+            />
           </View>
-          {challenge && offeredFactors.filter(method => method !== factor).map(method => (
-            <AuthAction key={method} label={`Use ${factors[method].label.toLowerCase()}`} disabled={busy}
-              onPress={() => void form.run(() => selectFactor(method), 'We couldn’t start verification. Try again.')} />
-          ))}
+          {challenge &&
+            offeredFactors
+              .filter((method) => method !== factor)
+              .map((method) => (
+                <AuthAction
+                  key={method}
+                  label={`Use ${factors[method].label.toLowerCase()}`}
+                  disabled={busy}
+                  onPress={() =>
+                    void form.run(
+                      () => selectFactor(method),
+                      'We couldn’t start verification. Try again.',
+                    )
+                  }
+                />
+              ))}
         </AuthCard>
       )}
       {step === 'new-password' && (
-        <AuthCard title="Choose a new password" description={`${PASSWORD_LENGTH_MESSAGE} Choose a password you use only for Baseline.`}>
-          <AuthField label="New password" password value={password} editable={!busy}
-            autoComplete="new-password" autoCapitalize="none" autoCorrect={false}
-            returnKeyType="go" onSubmitEditing={updatePassword}
-            onChangeText={value => { setPassword(value); form.clearError('password'); }} error={form.errors.password} />
+        <AuthCard
+          title="Choose a new password"
+          description={`${PASSWORD_LENGTH_MESSAGE} Choose a password you use only for Baseline.`}
+        >
+          <AuthField
+            label="New password"
+            password
+            value={password}
+            editable={!busy}
+            autoComplete="new-password"
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="go"
+            onSubmitEditing={updatePassword}
+            onChangeText={(value) => {
+              setPassword(value);
+              form.clearError('password');
+            }}
+            error={form.errors.password}
+          />
           <AuthError message={form.errors.form} />
           <AuthButton label="Update password" busy={busy} onPress={updatePassword} />
           <AuthAction label="Back to sign in" disabled={busy} onPress={() => goTo('credentials')} />
@@ -265,8 +391,13 @@ export default function SignIn() {
       {step === 'finish' && (
         <AuthCard title="You’re verified" description="Continue to your Baseline tour.">
           <AuthError message={form.errors.form} />
-          <AuthButton label="Continue to Baseline" busy={busy}
-            onPress={() => void form.run(signInNextStep, 'We couldn’t start your session. Try again.')} />
+          <AuthButton
+            label="Continue to Baseline"
+            busy={busy}
+            onPress={() =>
+              void form.run(signInNextStep, 'We couldn’t start your session. Try again.')
+            }
+          />
           <AuthAction label="Back to sign in" disabled={busy} onPress={() => goTo('credentials')} />
         </AuthCard>
       )}
