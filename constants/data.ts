@@ -1,11 +1,12 @@
 import { icons } from './icons';
+import type { Tournament } from '../lib/tournaments';
 
 export const NUM_COLUMNS = 3;
 
 export const tabs = [
   { name: 'index', title: 'Home', icon: icons.home },
   { name: 'calendar', title: 'Calendar', icon: icons.calendar },
-  { name: 'chat', title: 'Chat', icon: icons.chat },
+  { name: 'chat', title: 'Assistant', icon: icons.chat },
   { name: 'profile', title: 'Profile', icon: icons.user },
 ];
 
@@ -48,7 +49,7 @@ export const HOME_OVERVIEW: TourOverviewCardsProps[] = [
   },
 ];
 
-export const CALENDAR_TOURNAMENTS: CalendarEventCardProps[] = [
+export const CALENDAR_TOURNAMENTS: Tournament[] = [
   {
     id: 'saarlouis-m15-2026',
     name: 'Saarlouis Open',

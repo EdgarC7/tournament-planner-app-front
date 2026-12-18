@@ -1,19 +1,24 @@
+import type { ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import clsx from 'clsx';
-import type { CalendarTournament } from '../lib/calendar';
+import { clsx } from 'clsx';
+import type { CalendarTournament } from '../lib/tournaments';
 
 export default function CalendarTournamentSheet({
   event,
-  options,
+  options = [],
   conflicts,
+  extraDetails = [],
+  actions,
   onSelect,
   onClose,
 }: {
   event: CalendarTournament | undefined;
-  options: CalendarTournament[];
+  options?: CalendarTournament[];
   conflicts: CalendarTournament[];
-  onSelect: (event: CalendarTournament) => void;
+  extraDetails?: [string, string][];
+  actions?: ReactNode;
+  onSelect?: (event: CalendarTournament) => void;
   onClose: () => void;
 }) {
   const insets = useSafeAreaInsets();
@@ -26,6 +31,7 @@ export default function CalendarTournamentSheet({
         ['Category', event.type],
         ['Status', event.status],
         ['Registration deadline', event.deadline?.format('MMMM D, YYYY') ?? 'Not set'],
+        ...extraDetails,
       ]
     : [];
 
@@ -51,7 +57,7 @@ export default function CalendarTournamentSheet({
             </Pressable>
           </View>
           <ScrollView contentContainerClassName="modal-body">
-            {options.length > 1 && (
+            {options.length > 1 && onSelect && (
               <View className="gap-2">
                 <Text className="text-sm font-sans-bold text-primary">
                   Tournaments for this date
@@ -95,6 +101,7 @@ export default function CalendarTournamentSheet({
                 </View>
               ))}
             </View>
+            {actions}
           </ScrollView>
         </View>
       </View>

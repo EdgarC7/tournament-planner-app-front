@@ -1,12 +1,7 @@
 import type { Dayjs } from 'dayjs';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import {
-  calendarSurfaces,
-  dateKey,
-  getSurfaceColors,
-  type CalendarDay,
-  type CalendarTournament,
-} from '../lib/calendar';
+import { dateKey, type CalendarDay } from '../lib/calendar';
+import { calendarSurfaces, getSurfaceColors, type CalendarTournament } from '../lib/tournaments';
 import { colors } from '../constants/theme';
 
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

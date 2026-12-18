@@ -9,6 +9,7 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import { AuthButton, AuthCard, AuthError, AuthScreen } from '../../components/AuthForm';
 import { colors } from '../../constants/theme';
 import { useAuthForm } from '../../lib/auth';
+import { isMockSchedule } from '../../lib/scheduleApi';
 
 void SplashScreen.preventAutoHideAsync();
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim();
@@ -32,6 +33,17 @@ export default function RootLayout() {
   }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) return null;
+
+  if (isMockSchedule) {
+    return (
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={false}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+        <Stack.Screen name="(tabs)" />
+      </Stack>
+    );
+  }
 
   if (!publishableKey) {
     return (

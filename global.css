@@ -59,10 +59,6 @@
     @apply bg-accent;
   }
 
-  .tabs-glyph {
-    @apply size-6;
-  }
-
   .home-header {
     @apply mb-2.5 flex-row items-center justify-between;
   }
@@ -378,14 +374,6 @@
 
   .next-event-footer-text {
     @apply text-[10px] font-sans-bold text-[#68736b];
-  }
-
-  .next-event-chevron {
-    @apply size-[18px];
-  }
-
-  .next-event-footer-icon {
-    @apply size-3.5;
   }
 }
 

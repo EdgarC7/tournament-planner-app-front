@@ -12,6 +12,7 @@ declare global {
   }
 
   interface ScheduleEventCardProps {
+    name?: string;
     type: string;
     surface: string;
     country: string;
@@ -27,19 +28,6 @@ declare global {
     value: string;
     label: string;
     iconBG: string;
-  }
-
-  interface CalendarEventCardProps {
-    id: string;
-    name: string;
-    type: string;
-    surface: string;
-    country: string;
-    location: string;
-    startDate: string | Date;
-    endDate: string | Date;
-    status: 'Planned' | 'Registered' | 'Played';
-    registrationDeadline?: string | Date;
   }
 }
 

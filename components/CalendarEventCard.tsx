@@ -1,6 +1,10 @@
 import { Image, Pressable, Text, View } from 'react-native';
 import { icons } from '../constants/icons';
-import { formatTournamentDates, getSurfaceColors, type CalendarTournament } from '../lib/calendar';
+import {
+  formatTournamentDates,
+  getSurfaceColors,
+  type CalendarTournament,
+} from '../lib/tournaments';
 
 export default function CalendarEventCard({
   event,
@@ -45,7 +49,7 @@ export default function CalendarEventCard({
           <Text className="text-sm font-sans-semibold text-primary">{dates}</Text>
           <Text className="text-sm font-sans-medium text-muted-foreground">{location}</Text>
         </View>
-        <Image source={icons.chevronRight} className="size-4" resizeMode="contain" />
+        <Image source={icons.chevronRight} style={{ width: 16, height: 16 }} resizeMode="contain" />
       </View>
       <View className="flex-row flex-wrap items-center gap-2 border-t border-border px-3 py-2">
         <Text

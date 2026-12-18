@@ -3,6 +3,7 @@ import { View, Text, Image } from 'react-native';
 import { formatDateRange, formatMonth, formatDay, formatWeekday } from '../lib/utils';
 
 export default function ScheduleEventCard({
+  name,
   type,
   surface,
   country,
@@ -27,20 +28,18 @@ export default function ScheduleEventCard({
               {type} · {surface.toUpperCase()}
             </Text>
           </View>
-          <Text className="next-event-title">
-            {type} {location}
-          </Text>
+          <Text className="next-event-title">{name ?? `${type} ${location}`}</Text>
           <Text className="next-event-subtitle">
             {location}, {country}
           </Text>
         </View>
 
-        <Image source={iconChevronRight} className="next-event-chevron" resizeMode="contain" />
+        <Image source={iconChevronRight} style={{ width: 18, height: 18 }} resizeMode="contain" />
       </View>
 
       <View className="next-event-footer">
         <View className="next-event-footer-item">
-          <Image source={iconCalendar} className="next-event-footer-icon" resizeMode="contain" />
+          <Image source={iconCalendar} style={{ width: 14, height: 14 }} resizeMode="contain" />
           <Text className="next-event-footer-text">{formatDateRange(startDate, endDate)}</Text>
         </View>
       </View>
